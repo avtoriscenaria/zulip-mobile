@@ -1,0 +1,14 @@
+FROM node:latest
+
+RUN apt-get update && apt-get install -y \
+  curl \
+  git \
+  ripgrep \
+  procps \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g @openai/codex@latest
+
+WORKDIR /zulip
+
+CMD ["codex", "--no-daemon", "--sandbox", "workspace-write", "--ask-for-approval", "on-request"]

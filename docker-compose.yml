@@ -1,0 +1,16 @@
+services:
+  codex:
+    build:
+      context: .
+      dockerfile: Dockerfile.codex
+    container_name: codex_dev_safe
+    volumes:
+      - ./package.json:/zulip/package.json
+      - ./package-lock.json:/zulip/package-lock.json
+      - ./codex_data:/root
+
+    working_dir: /zulip
+    stdin_open: true
+    tty: true
+    ports:
+      - "1455:1455"
