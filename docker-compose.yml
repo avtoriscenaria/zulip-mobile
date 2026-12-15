@@ -5,8 +5,19 @@ services:
       dockerfile: Dockerfile.codex
     container_name: codex_dev_safe
     volumes:
+      - ./android:/zulip/android
+      - ./docs:/zulip/docs
+      - ./fastlane:/zulip/fastlane
+      - ./flow-typed:/zulip/flow-typed
+      - ./ios:/zulip/ios
+      - ./jest:/zulip/jest
+      - ./src:/zulip/src
+      - ./static:/zulip/static
+      - ./tools:/zulip/tools
+      - ./types:/zulip/types
+
       - ./package.json:/zulip/package.json
-      - ./package-lock.json:/zulip/package-lock.json
+      - ./yarn.lock:/zulip/yarn.lock
       - ./codex_data:/root
 
     working_dir: /zulip
